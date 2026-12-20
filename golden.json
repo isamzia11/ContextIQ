@@ -1,0 +1,20 @@
+[
+  {"id": "q01", "question": "How many input tokens does the send-everything approach need per question?", "pages": [["day1.pdf", 4]], "scope": ["student"]},
+  {"id": "q02", "question": "Which value of k is commonly used in Reciprocal Rank Fusion?", "pages": [["day2.pdf", 3]], "scope": ["student"]},
+  {"id": "q03", "question": "Why is a cross-encoder reranker only used on a shortlist?", "pages": [["day2.pdf", 6]], "scope": ["student"]},
+  {"id": "q04", "question": "What must the cache key include in a multi-user RAG system?", "pages": [["day4.pdf", 2]], "scope": ["student"]},
+  {"id": "q05", "question": "What are the exponential backoff waits for retries?", "pages": [["day4.pdf", 2]], "scope": ["student"]},
+  {"id": "q06", "question": "What is the difference between faithfulness and answer relevance?", "pages": [["day3.pdf", 8]], "scope": ["student"]},
+  {"id": "q07", "question": "Which metric rewards graded relevance and position in the ranking?", "pages": [["day3.pdf", 7]], "scope": ["student"]},
+  {"id": "q08", "question": "How do I calculate the maximum number of chunks that fit in the context window?", "pages": [["day3.pdf", 2]], "scope": ["student"]},
+  {"id": "q09", "question": "Which retriever finds an exact error code like E-4021?", "pages": [["day2.pdf", 4], ["day2.pdf", 9]], "scope": ["student"]},
+  {"id": "q10", "question": "A PDF was edited this morning and users still get the old answer. What do I redo?", "pages": [["day1.pdf", 6]], "scope": ["student"]},
+  {"id": "q11", "question": "What is the parking fee at the Lahore office?", "pages": [], "scope": ["student"]},
+  {"id": "q12", "question": "How much does Azure AI Search cost per month?", "pages": [], "scope": ["student"]},
+  {"id": "q13", "question": "How many golden questions does the capstone project require?", "pages": [], "scope": ["student"], "note": "answer exists in day5.pdf but students may not see it"},
+  {"id": "q14", "question": "How many multiply-adds does exact brute-force search need per query over one million 768-dimensional chunks?", "pages": [["day2.pdf", 3]], "scope": ["student"]},
+  {"id": "q15", "question": "Why must permission filtering be pre-filtering rather than post-filtering?", "pages": [["day2.pdf", 6], ["day3.pdf", 4]], "scope": ["student"]},
+  {"id": "q16", "question": "Which Azure service gives layout-aware parsing of tables and scanned pages?", "pages": [["day4.pdf", 7], ["day1.pdf", 8]], "scope": ["student"]},
+  {"id": "q17", "question": "Why does BM25 give a long document a lower score for the same term frequency?", "pages": [["day2.pdf", 3], ["day3.pdf", 4]], "scope": ["student"]},
+  {"id": "q18", "question": "What default chunk size does Azure AI Search integrated vectorization use?", "pages": [], "scope": ["student"], "note": "sounds answerable: day4 p8 names integrated vectorization but never states a default chunk size"}
+]
