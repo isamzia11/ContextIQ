@@ -1,0 +1,8 @@
+# Pinned to the versions used for every number in notes.md.
+# pypdf is pinned to 7.2.0 on purpose: pypdf 7.3+ splits letter-spaced slide
+# headings into single letters, which changes the chunk count (see notes.md, A.1).
+pypdf==7.2.0
+rank-bm25==0.2.2
+scikit-learn==1.9.1
+numpy==2.4.6
+pytest==9.2.0

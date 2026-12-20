@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Course PDFs are NOT committed (the TA already has them)
+data/*.pdf
+
+# Generated / temporary outputs
+outputs/*.txt
+outputs/*.log
+*.zip
