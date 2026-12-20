@@ -1,0 +1,100 @@
+# Continuous integration for the RAG assignment.
+# Runs WITHOUT the course PDFs: every test uses a small synthetic corpus.
+# The real-document evaluation is run locally (see README) or in evaluation.yml.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code-validation:
+    name: 1. Code validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile every Python file (syntax check)
+        run: python -m compileall -q -x '/\.venv/' .
+      - name: Check golden.json is valid JSON
+        run: python -m json.tool golden.json > /dev/null && echo "golden.json is valid JSON"
+      - name: Check imports (no PDFs needed)
+        run: python -c "import rag, eval, triage; print('imports OK; real index built:', bool(rag.CHUNKS))"
+
+  unit-tests:
+    name: 2. Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run all tests (real-document tests are skipped without PDFs)
+        run: python -m pytest -q -rs
+
+  security-validation:
+    name: 3. Security validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Student/staff isolation and permission-aware cache keys
+        run: |
+          python -m pytest -v tests/test_permission.py tests/test_cache.py \
+            "tests/test_retrieval.py::test_every_mode_respects_permissions" \
+            "tests/test_retrieval.py::test_staff_can_retrieve_staff_chunk_in_every_mode" \
+            "tests/test_retrieval.py::test_empty_scope_grants_no_access"
+
+  project-validation:
+    name: 4. Project validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Required files, file headers and golden.json rules
+        run: python scripts/validate_project.py
+
+  final-status:
+    name: 5. Final status
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [code-validation, unit-tests, security-validation, project-validation]
+    if: always()
+    steps:
+      - name: All mandatory jobs must pass
+        run: |
+          echo "code-validation:     ${{ needs.code-validation.result }}"
+          echo "unit-tests:          ${{ needs.unit-tests.result }}"
+          echo "security-validation: ${{ needs.security-validation.result }}"
+          echo "project-validation:  ${{ needs.project-validation.result }}"
+          if [ "${{ needs.code-validation.result }}" != "success" ] || \
+             [ "${{ needs.unit-tests.result }}" != "success" ] || \
+             [ "${{ needs.security-validation.result }}" != "success" ] || \
+             [ "${{ needs.project-validation.result }}" != "success" ]; then
+            echo "::error::At least one mandatory CI job failed."
+            exit 1
+          fi
+          echo "All mandatory CI jobs passed."

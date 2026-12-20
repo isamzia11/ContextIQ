@@ -1,0 +1,71 @@
+# Manual evaluation run against the REAL Week 6 PDFs.
+# The PDFs are not in the repository. This workflow only evaluates if they are
+# provided through a private secret (RAG_PDFS_ZIP_URL: a link to a zip containing
+# day1.pdf ... day5.pdf). Without them it reports "skipped" and never invents scores.
+name: Evaluation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    name: Golden-set evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Validate golden.json (18 questions, >= 4 unanswerable, unique ids)
+        run: python scripts/validate_project.py
+
+      - name: Fetch PDFs if a private source was configured
+        env:
+          RAG_PDFS_ZIP_URL: ${{ secrets.RAG_PDFS_ZIP_URL }}
+        run: |
+          if [ -n "$RAG_PDFS_ZIP_URL" ]; then
+            curl -fsSL "$RAG_PDFS_ZIP_URL" -o /tmp/pdfs.zip
+            unzip -j -o /tmp/pdfs.zip 'day*.pdf' -d data/
+          else
+            echo "No RAG_PDFS_ZIP_URL secret configured."
+          fi
+
+      - name: Check whether the five PDFs are present
+        id: pdfs
+        run: |
+          missing=0
+          for i in 1 2 3 4 5; do
+            if [ ! -f "data/day$i.pdf" ]; then echo "missing data/day$i.pdf"; missing=1; fi
+          done
+          if [ "$missing" = "0" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Run full evaluation
+        if: steps.pdfs.outputs.present == 'true'
+        run: |
+          mkdir -p outputs
+          {
+            echo "## python eval.py";  python eval.py
+            echo; echo "## python triage.py"; python triage.py
+            echo; echo "## python -m pytest -q"; python -m pytest -q
+          } 2>&1 | tee outputs/ci_evaluation.txt
+
+      - name: Report skipped evaluation
+        if: steps.pdfs.outputs.present != 'true'
+        run: |
+          mkdir -p outputs
+          msg="Full document evaluation was SKIPPED: the private course PDFs were not provided to CI. No scores were produced. Run it locally: copy day1.pdf..day5.pdf into data/, then run 'python eval.py'."
+          echo "::warning::$msg"
+          echo "$msg" > outputs/ci_evaluation.txt
+
+      - name: Upload evaluation output
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-output
+          path: outputs/ci_evaluation.txt
