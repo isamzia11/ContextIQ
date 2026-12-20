@@ -35,3 +35,12 @@ def test_real_student_never_sees_day5_in_any_mode():
     for mode in ["bm25", "vector", "hybrid"]:
         for i in rag.search("capstone defence rubric ADR template", ["student"], mode, k=50):
             assert rag.CHUNKS[i]["source"] != "day5.pdf"
+
+
+def test_real_student_abstains_on_revisit_if_question():
+    # Bonus (Part C challenge): the answer exists only in day5.pdf p.3, the ADR
+    # template's "Revisit if" line, so a student must abstain and staff must not.
+    question = "What should make you revisit the chunk-by-section-headings decision in the ADR template?"
+    assert rag.answer(question, ["student"])["abstained"]
+    staff = rag.answer(question, ["staff"])
+    assert not staff["abstained"] and staff["sources"][0] == "[S1] day5.pdf p.3"
