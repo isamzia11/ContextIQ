@@ -1,4 +1,4 @@
-# Name: Isam Zia   Roll no: <ROLL_NO>   Date: 2026-12-20
+# Name: Isam Zia   Roll no: TRN-2026-000346   Date: 2026-12-20
 """Mini RAG: parse -> chunk -> index (BM25 + LSA vectors) -> search -> cited answer or abstain.
 
 This file is a faithful, more readable version of the assignment's starter rag.py.

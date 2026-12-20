@@ -4,7 +4,7 @@ A small, tested question-answering assistant over the five Week 6 RAG slide deck
 answers with a citation, says **"The provided documents don't state this."** when it should, and hides the
 staff-only file (`day5.pdf`) from students. It runs locally: no API key, no paid account, no GPU.
 
-Author: Isam Zia · Roll no: `<ROLL_NO>` · Due 2026-12-20
+Author: Isam Zia · Roll no: TRN-2026-000346 · Due 2026-12-20
 
 ## Objectives
 
@@ -158,10 +158,9 @@ Expected: `42 passed`. Without the PDFs, 36 pass and the 6 real-document tests a
 
 ## Submission
 
-1. Replace `<ROLL_NO>` in every `.py` file, `notes.md` and this README with your roll number.
-2. Re-run `python eval.py` and `python -m pytest -q`, and check the numbers match notes.md.
-3. Build the zip **without the PDFs**:
+1. Re-run `python eval.py` and `python -m pytest -q`, and check the numbers match notes.md.
+2. Build the zip **without the PDFs**:
    ```bash
-   git archive --format=zip --prefix=rag-assignment/ -o rag-assignment-ROLLNO.zip HEAD
+   git archive --format=zip --prefix=rag-assignment/ -o rag-assignment-TRN-2026-000346.zip HEAD
    ```
-4. Upload `rag-assignment-<rollno>.zip` to the LMS (or share the repository link).
+3. Upload `rag-assignment-TRN-2026-000346.zip` to the LMS (or share the repository link).

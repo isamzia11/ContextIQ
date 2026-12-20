@@ -1,6 +1,6 @@
 # Notes: Building a Document-Grounded RAG Assistant
 
-Name: Isam Zia · Roll no: `<ROLL_NO>` · Date: 2026-12-20
+Name: Isam Zia · Roll no: TRN-2026-000346 · Date: 2026-12-20
 
 Environment for every number below: macOS, Python 3.11.18, pypdf 7.2.0, rank-bm25 0.2.2,
 scikit-learn 1.9.1, numpy 2.4.6. Raw terminal output: [outputs/evaluation_runs.md](outputs/evaluation_runs.md)

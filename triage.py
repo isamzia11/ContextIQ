@@ -1,4 +1,4 @@
-# Name: Isam Zia   Roll no: <ROLL_NO>   Date: 2026-12-20
+# Name: Isam Zia   Roll no: TRN-2026-000346   Date: 2026-12-20
 """Failure triage: for every answerable golden question, find the stage that fails.
 
 Two yes/no checks (day3.pdf p.8, Figure 5.2) place a failure in one stage:
